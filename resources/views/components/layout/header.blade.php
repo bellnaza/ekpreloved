@@ -16,7 +16,7 @@
 
             {{-- Logo --}}
             <a href="{{ route('home') }}" class="flex flex-1 items-center justify-center md:flex-none md:justify-start" aria-label="EK Preloved home">
-                <img src="{{ asset('images/logo.png') }}" alt="EK Preloved" width="889" height="307" class="h-9 w-auto md:h-10">
+                <img src="{{ asset('images/logo.png') }}" alt="EK Preloved" width="889" height="307" class="h-11 w-auto md:h-12">
             </a>
 
             {{-- Desktop: category nav --}}
