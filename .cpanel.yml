@@ -1,0 +1,8 @@
+---
+# cPanel → Git Version Control → "Deploy HEAD Commit" runs these tasks.
+# The app stays in ~/repositories/ekpreloved (not web-reachable); only public files
+# are copied into the subdomain's folder. Details: deploy/cpanel-deploy.sh
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/industre/public_html/ekpreloved.cucikarpet.co
+    - /bin/bash deploy/cpanel-deploy.sh "$DEPLOYPATH"
