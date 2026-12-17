@@ -1,6 +1,4 @@
-# This server's PHP (cPanel), falling back to whatever is on PATH.
-PHP="${PHP:-/usr/local/bin/php}"
-[ -x "$PHP" ] || PHP="$(command -v php)"#!/usr/bin/env bash
+#!/usr/bin/env bash
 # Deploys EK Preloved from the cPanel git clone into the subdomain folder.
 # Usage (called by .cpanel.yml): bash deploy/cpanel-deploy.sh /home/USER/public_html/SUBDOMAIN
 set -euo pipefail
@@ -9,8 +7,8 @@ DEPLOYPATH="${1:?Usage: cpanel-deploy.sh <public folder>}"
 APP="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$APP"
 
-# cPanel's PHP 8.4 and Composer, falling back to whatever is on PATH.
-PHP="${PHP:-/opt/cpanel/ea-php84/root/usr/bin/php}"
+# This server's PHP (/usr/local/bin/php) and cPanel Composer, falling back to PATH.
+PHP="${PHP:-/usr/local/bin/php}"
 [ -x "$PHP" ] || PHP="$(command -v php)"
 if [ -x /opt/cpanel/composer/bin/composer ]; then COMPOSER=("$PHP" /opt/cpanel/composer/bin/composer); else COMPOSER=(composer); fi
 
