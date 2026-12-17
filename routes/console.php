@@ -54,3 +54,23 @@ Schedule::command('ek:auto-complete')->hourly()->withoutOverlapping();
 // Shared hosting has no long-running worker: drain the database queue (emails) every minute.
 Schedule::command('queue:work --stop-when-empty --max-time=50')->everyMinute()->withoutOverlapping();
 Schedule::command('queue:prune-failed --hours=168')->daily();
+
+Artisan::command('ek:make-admin {email} {--name=}', function (string $email) {
+    // Creates (or promotes) an admin. The password is typed hidden, never passed on the command line.
+    $user = \App\Models\User::where('email', $email)->first();
+    $password = $this->secret($user ? 'New password (leave empty to keep current)' : 'Password (min 12 characters)');
+
+    if (! $user && strlen((string) $password) < 12) {
+        $this->error('Password must be at least 12 characters.');
+
+        return 1;
+    }
+
+    $user ??= new \App\Models\User(['email' => $email, 'name' => $this->option('name') ?: str($email)->before('@')->headline()]);
+    if (filled($password)) {
+        $user->password = $password;
+    }
+    $user->forceFill(['is_admin' => true, 'email_verified_at' => $user->email_verified_at ?? now()])->save();
+
+    $this->info("{$email} can now log in at ".url('/admin'));
+})->purpose('Create or promote an admin account (e.g. for Eleana)');

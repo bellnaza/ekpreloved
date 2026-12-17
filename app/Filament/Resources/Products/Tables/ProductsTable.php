@@ -80,7 +80,7 @@ class ProductsTable
                 BulkActionGroup::make([
                     BulkAction::make('feature')->label("Add to Eleana's picks")->icon('heroicon-o-star')
                         ->action(fn (Collection $records) => $records->each->update(['is_featured' => true])),
-                    BulkAction::make('unfeature')->label("Remove from picks")->icon('heroicon-o-star')
+                    BulkAction::make('unfeature')->label('Remove from picks')->icon('heroicon-o-star')
                         ->action(fn (Collection $records) => $records->each->update(['is_featured' => false])),
                     BulkAction::make('archive')->label('Archive (hide)')->icon('heroicon-o-archive-box')->requiresConfirmation()
                         ->action(fn (Collection $records) => $records->each->update(['status' => ProductStatus::Archived])),

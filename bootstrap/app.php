@@ -1,5 +1,8 @@
 <?php
 
+use App\Http\Middleware\EnsureApprovedSeller;
+use App\Http\Middleware\SecurityHeaders;
+use App\Http\Middleware\ThrottleSignups;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
 use Illuminate\Foundation\Configuration\Middleware;
@@ -17,7 +20,9 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: ['payment/securepay/callback', 'payment/securepay/return']);
         // cPanel / Cloudflare sit in front of the app
         $middleware->trustProxies(at: '*');
-        $middleware->alias(['seller' => \App\Http\Middleware\EnsureApprovedSeller::class]);
+        $middleware->append(SecurityHeaders::class);
+        $middleware->web(append: [ThrottleSignups::class]);
+        $middleware->alias(['seller' => EnsureApprovedSeller::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

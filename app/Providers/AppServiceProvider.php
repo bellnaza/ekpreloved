@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Models\Category;
+use App\Services\CartService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\View;
 use Illuminate\Support\ServiceProvider;
@@ -12,13 +13,13 @@ class AppServiceProvider extends ServiceProvider
     public function register(): void
     {
         // One cart instance per request
-        $this->app->scoped(\App\Services\CartService::class);
+        $this->app->scoped(CartService::class);
     }
 
     public function boot(): void
     {
         // Category menu is on every page: cache it for 10 minutes.
-        View::composer('components.layout.header', fn ($view) => $view->with('cartCount', app(\App\Services\CartService::class)->count()));
+        View::composer('components.layout.header', fn ($view) => $view->with('cartCount', app(CartService::class)->count()));
 
         View::composer(['components.layout.header', 'components.layout.mobile-menu'], function ($view): void {
             // Cache plain arrays: Laravel 13 refuses to unserialize Eloquent models from cache.

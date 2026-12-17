@@ -5,7 +5,7 @@ namespace App\Enums;
 use Filament\Support\Contracts\HasColor;
 use Filament\Support\Contracts\HasLabel;
 
-enum SellerOrderStatus: string implements HasLabel, HasColor
+enum SellerOrderStatus: string implements HasColor, HasLabel
 {
     case AwaitingPayment = 'awaiting_payment';
     case AwaitingShipment = 'awaiting_shipment';

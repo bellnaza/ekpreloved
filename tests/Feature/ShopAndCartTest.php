@@ -5,7 +5,6 @@ namespace Tests\Feature;
 use App\Enums\ProductStatus;
 use App\Livewire\ShopIndex;
 use App\Models\Cart;
-use App\Models\Category;
 use App\Models\Product;
 use App\Models\User;
 use Database\Seeders\CategorySeeder;
@@ -84,6 +83,16 @@ class ShopAndCartTest extends TestCase
         $this->assertTrue($user->wishlist()->whereKey($this->dress()->id)->exists());
         $this->actingAs($user)->post('/wishlist/floral-midi-wrap-dress');
         $this->assertFalse($user->wishlist()->whereKey($this->dress()->id)->exists());
+    }
+
+    public function test_signups_are_rate_limited_per_ip(): void
+    {
+        foreach (range(1, 5) as $i) {
+            $this->post('/register', ['name' => 'Bot', 'email' => 'bot'.$i.'@example.test', 'password' => 'password-123', 'password_confirmation' => 'password-123']);
+            auth()->logout();
+        }
+
+        $this->post('/register', ['name' => 'Bot', 'email' => 'bot6@example.test', 'password' => 'password-123', 'password_confirmation' => 'password-123'])->assertStatus(429);
     }
 
     public function test_registration_blocks_bots_with_honeypot(): void

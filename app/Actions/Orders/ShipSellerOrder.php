@@ -4,8 +4,8 @@ namespace App\Actions\Orders;
 
 use App\Enums\OrderStatus;
 use App\Enums\SellerOrderStatus;
-use App\Models\Setting;
 use App\Models\SellerOrder;
+use App\Models\Setting;
 use App\Notifications\OrderShipped;
 use Illuminate\Support\Facades\Notification;
 

@@ -10,12 +10,14 @@ use App\Http\Controllers\ProductController;
 use App\Http\Controllers\SellController;
 use App\Http\Controllers\Seller;
 use App\Http\Controllers\ShopController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\WishlistController;
 use App\Livewire\Checkout;
 use App\Livewire\Seller\ListingForm;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 
 // Shop
 Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');

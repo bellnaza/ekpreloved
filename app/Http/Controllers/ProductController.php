@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Enums\ProductStatus;
 use App\Models\Product;
 use Illuminate\Http\Request;
 use Illuminate\View\View;

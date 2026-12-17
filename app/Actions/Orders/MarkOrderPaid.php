@@ -9,10 +9,10 @@ use App\Enums\SellerOrderStatus;
 use App\Enums\WalletType;
 use App\Models\Order;
 use App\Models\Product;
+use App\Models\User;
 use App\Notifications\NewOrderForAdmin;
 use App\Notifications\OrderPaid;
 use App\Notifications\SellerItemSold;
-use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Notification;
 

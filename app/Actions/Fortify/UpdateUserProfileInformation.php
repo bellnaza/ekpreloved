@@ -54,7 +54,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
     {
         $user->forceFill([
             'name' => $input['name'],
-                'phone' => $input['phone'] ?? null,
+            'phone' => $input['phone'] ?? null,
             'email' => $input['email'],
             'email_verified_at' => null,
         ])->save();

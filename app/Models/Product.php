@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Enums\AgeGroup;
 use App\Enums\Condition;
 use App\Enums\ProductStatus;
+use App\Enums\SellerStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
@@ -87,7 +88,7 @@ class Product extends Model
     public function scopeFromActiveSellers(Builder $query): Builder
     {
         return $query->where(fn ($q) => $q->whereNull('seller_id')
-            ->orWhereHas('seller.sellerProfile', fn ($p) => $p->where('status', \App\Enums\SellerStatus::Approved)));
+            ->orWhereHas('seller.sellerProfile', fn ($p) => $p->where('status', SellerStatus::Approved)));
     }
 
     public function scopeBuyable(Builder $query): Builder

@@ -3,7 +3,6 @@
 namespace App\Http\Controllers;
 
 use App\Enums\SellerStatus;
-use App\Models\SellerProfile;
 use App\Models\Setting;
 use App\Models\User;
 use App\Notifications\NewSellerApplication;
