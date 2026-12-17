@@ -34,7 +34,8 @@ final class PlaceOrder
         return DB::transaction(function () use ($productIds, $contact, $method, $user): Order {
             $products = Product::whereKey($productIds)->lockForUpdate()->get();
 
-            $unavailable = $products->filter(fn (Product $p) => $p->status !== ProductStatus::Active);
+            $unavailable = $products->filter(fn (Product $p) => $p->status !== ProductStatus::Active
+                || ($p->seller_id && ! $p->seller?->isApprovedSeller()));
             if ($products->isEmpty() || $unavailable->isNotEmpty() || $products->count() !== count(array_unique($productIds))) {
                 throw ValidationException::withMessages([
                     'cart' => $unavailable->isNotEmpty()

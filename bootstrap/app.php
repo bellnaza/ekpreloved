@@ -17,6 +17,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->validateCsrfTokens(except: ['payment/securepay/callback', 'payment/securepay/return']);
         // cPanel / Cloudflare sit in front of the app
         $middleware->trustProxies(at: '*');
+        $middleware->alias(['seller' => \App\Http\Middleware\EnsureApprovedSeller::class]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

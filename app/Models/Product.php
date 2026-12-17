@@ -80,12 +80,19 @@ class Product extends Model
     /** Items shoppers can see in the shop. */
     public function scopeVisible(Builder $query): Builder
     {
-        return $query->whereIn('status', ProductStatus::publiclyVisible())->whereNotNull('published_at');
+        return $query->whereIn('status', ProductStatus::publiclyVisible())->whereNotNull('published_at')->fromActiveSellers();
+    }
+
+    /** EK stock, or items from sellers who are currently approved (suspended sellers disappear). */
+    public function scopeFromActiveSellers(Builder $query): Builder
+    {
+        return $query->where(fn ($q) => $q->whereNull('seller_id')
+            ->orWhereHas('seller.sellerProfile', fn ($p) => $p->where('status', \App\Enums\SellerStatus::Approved)));
     }
 
     public function scopeBuyable(Builder $query): Builder
     {
-        return $query->where('status', ProductStatus::Active);
+        return $query->where('status', ProductStatus::Active)->fromActiveSellers();
     }
 
     public function isSold(): bool

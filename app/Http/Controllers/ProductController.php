@@ -15,7 +15,7 @@ final class ProductController extends Controller
         $user = $request->user();
         $canPreview = $user && ($user->is_admin || $user->id === $product->seller_id);
         abort_unless(
-            $canPreview || (in_array($product->status, ProductStatus::publiclyVisible(), true) && $product->published_at),
+            $canPreview || Product::visible()->whereKey($product->id)->exists(),
             404,
         );
 

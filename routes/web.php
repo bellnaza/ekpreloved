@@ -7,9 +7,12 @@ use App\Http\Controllers\OrderStatusController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\SellController;
+use App\Http\Controllers\Seller;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\WishlistController;
 use App\Livewire\Checkout;
+use App\Livewire\Seller\ListingForm;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -62,15 +65,21 @@ Route::get('/page/{slug}', [PageController::class, 'show'])->name('page.show');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');
 Route::post('/contact', [PageController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
 
-/*
- | Planned pages show a friendly "coming soon" screen until each one is built.
- */
-$soon = fn (string $title) => fn () => view('pages.coming-soon', ['title' => $title]);
+// Selling
+Route::get('/sell', [SellController::class, 'landing'])->name('sell');
+Route::middleware('auth')->group(function (): void {
+    Route::get('/sell/apply', [SellController::class, 'apply'])->name('sell.apply');
+    Route::post('/sell/apply', [SellController::class, 'store'])->middleware('throttle:5,60')->name('sell.store');
+});
 
-Route::get('/sell', $soon('Sell with EK'))->name('sell');
-Route::middleware('auth')->group(function () use ($soon): void {
-    Route::get('/seller/sales', $soon('My sales'))->name('seller.sales');
-    Route::get('/seller/listings', $soon('My listings'))->name('seller.listings');
-    Route::get('/seller/listings/new', $soon('List an item'))->name('seller.listings.create');
-    Route::get('/seller/earnings', $soon('My earnings'))->name('seller.earnings');
+Route::middleware(['auth', 'seller'])->prefix('seller')->name('seller.')->group(function (): void {
+    Route::get('/', Seller\DashboardController::class)->name('dashboard');
+    Route::get('/listings', [Seller\ListingController::class, 'index'])->name('listings');
+    Route::get('/listings/new', ListingForm::class)->name('listings.create');
+    Route::get('/listings/{product:slug}/edit', ListingForm::class)->name('listings.edit');
+    Route::post('/listings/{product:slug}/withdraw', [Seller\ListingController::class, 'withdraw'])->name('listings.withdraw');
+    Route::get('/sales', [Seller\SalesController::class, 'index'])->name('sales');
+    Route::post('/sales/{sellerOrder}/ship', [Seller\SalesController::class, 'ship'])->name('sales.ship');
+    Route::get('/earnings', [Seller\EarningsController::class, 'index'])->name('earnings');
+    Route::post('/earnings/payout', [Seller\EarningsController::class, 'payout'])->middleware('throttle:5,60')->name('earnings.payout');
 });

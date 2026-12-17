@@ -63,6 +63,10 @@ final class CartService
             return $product->isSold() ? 'Sorry, this item has just been sold.' : 'This item is not available right now.';
         }
 
+        if ($product->seller_id && ! $product->seller?->isApprovedSeller()) {
+            return 'This item is not available right now.';
+        }
+
         if (auth()->id() && $product->seller_id === auth()->id()) {
             return 'You can’t buy your own listing.';
         }

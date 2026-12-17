@@ -156,7 +156,7 @@ class CheckoutAndPaymentTest extends TestCase
     public function test_seller_earning_is_pending_until_parcel_completes(): void
     {
         $seller = User::factory()->create();
-        $seller->sellerProfile()->create(['shop_name' => 'Kak Ros Closet', 'username' => 'kakros', 'status' => 'approved', 'commission_rate' => 15]);
+        $seller->sellerProfile()->create(['shop_name' => 'Kak Ros Closet', 'username' => 'kakros', 'commission_rate' => 15])->forceFill(['status' => 'approved'])->save();
         $this->product('floral-midi-wrap-dress')->update(['seller_id' => $seller->id]);
 
         $order = $this->place(['floral-midi-wrap-dress']);
