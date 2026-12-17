@@ -10,7 +10,13 @@ cd "$APP"
 # This server's PHP (/usr/local/bin/php) and cPanel Composer, falling back to PATH.
 PHP="${PHP:-/usr/local/bin/php}"
 [ -x "$PHP" ] || PHP="$(command -v php)"
-if [ -x /opt/cpanel/composer/bin/composer ]; then COMPOSER=("$PHP" /opt/cpanel/composer/bin/composer); else COMPOSER=(composer); fi
+# Composer: first one found of ~/bin/composer, ~/composer.phar, cPanel's, or PATH.
+COMPOSER_BIN=""
+for c in "$HOME/bin/composer" "$HOME/composer.phar" /opt/cpanel/composer/bin/composer "$(command -v composer || true)"; do
+    [ -n "$c" ] && [ -f "$c" ] && { COMPOSER_BIN="$c"; break; }
+done
+[ -n "$COMPOSER_BIN" ] || { echo "Composer not found. Install it to ~/bin/composer (see docs)."; exit 1; }
+COMPOSER=("$PHP" "$COMPOSER_BIN")
 
 if [ ! -f .env ]; then
     echo "First deploy: create $APP/.env from .env.production.example, then deploy again."
