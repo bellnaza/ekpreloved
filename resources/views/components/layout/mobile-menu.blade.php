@@ -30,7 +30,11 @@
 
         <div class="space-y-2 border-t border-chalk p-4">
             <x-ui.button :href="route('sell')" icon="arrow-right" class="w-full">Sell with EK</x-ui.button>
-            <x-ui.button :href="route('account')" variant="ghost" class="w-full">Log in / Register</x-ui.button>
+            @auth
+                <x-ui.button :href="route('account')" variant="ghost" class="w-full">My account</x-ui.button>
+            @else
+                <x-ui.button :href="route('login')" variant="ghost" class="w-full">Log in / Register</x-ui.button>
+            @endauth
         </div>
     </nav>
 </div>

@@ -1,4 +1,4 @@
-@php $cartCount = 0; @endphp
+
 <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
     {{-- Announcement bar --}}
     <div class="bg-brand text-white">
@@ -54,11 +54,11 @@
                     <x-ui.icon name="search" />
                 </button>
                 <a href="{{ route('sell') }}" class="mr-1 hidden h-10 items-center rounded-full border border-blush px-4 text-sm font-medium text-brand hover:bg-brand-50 xl:inline-flex">Sell with us</a>
-                <a href="{{ route('account') }}" class="hidden size-11 place-items-center rounded-full hover:bg-chalk-light md:grid" aria-label="My account"><x-ui.icon name="user" /></a>
+                <a href="{{ auth()->check() ? route('account') : route('login') }}" class="hidden size-11 place-items-center rounded-full hover:bg-chalk-light md:grid" aria-label="{{ auth()->check() ? 'My account' : 'Log in' }}"><x-ui.icon name="user" /></a>
                 <a href="{{ route('wishlist') }}" class="hidden size-11 place-items-center rounded-full hover:bg-chalk-light md:grid" aria-label="Wishlist"><x-ui.icon name="heart" /></a>
                 <a href="{{ route('cart') }}" class="relative grid size-11 place-items-center rounded-full hover:bg-chalk-light" aria-label="Cart, {{ $cartCount }} items">
                     <x-ui.icon name="bag" />
-                    <span class="absolute right-1 top-1 grid min-w-[18px] place-items-center rounded-full bg-brand px-1 text-[10px] font-bold leading-[18px] text-white">{{ $cartCount }}</span>
+                    @if ($cartCount)<span class="absolute right-1 top-1 grid min-w-[18px] place-items-center rounded-full bg-brand px-1 text-[10px] font-bold leading-[18px] text-white">{{ $cartCount }}</span>@endif
                 </a>
             </div>
         </div>

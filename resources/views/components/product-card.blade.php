@@ -1,4 +1,4 @@
-@props(['product', 'compact' => false])
+@props(['product', 'compact' => false, 'saved' => false])
 @php
     $cover = $product->images->get(0);
     $hover = $product->images->get(1);
@@ -25,10 +25,13 @@
         </div>
 
         @unless ($sold)
-            <button type="button" aria-label="Save {{ $product->title }} to wishlist"
-                    class="absolute right-2 top-2 z-10 grid size-9 place-items-center rounded-full bg-white/90 text-ink shadow-soft transition hover:text-brand">
-                <x-ui.icon name="heart" size="18" />
-            </button>
+            <form method="post" action="{{ route('wishlist.toggle', $product) }}" class="absolute right-2 top-2 z-10">
+                @csrf
+                <button type="submit" aria-pressed="{{ $saved ? 'true' : 'false' }}" aria-label="{{ $saved ? 'Remove' : 'Save' }} {{ $product->title }}"
+                        class="grid size-9 place-items-center rounded-full bg-white/90 shadow-soft transition hover:text-brand {{ $saved ? 'text-brand' : 'text-ink' }}">
+                    <x-ui.icon name="heart" size="18" class="{{ $saved ? 'fill-current' : '' }}" />
+                </button>
+            </form>
         @endunless
 
         @if ($sold)
