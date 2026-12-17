@@ -11,6 +11,7 @@ use Filament\Pages\Dashboard;
 use Filament\Panel;
 use Filament\PanelProvider;
 use Filament\Support\Colors\Color;
+use Filament\View\PanelsRenderHook;
 use Illuminate\Cookie\Middleware\AddQueuedCookiesToResponse;
 use Illuminate\Cookie\Middleware\EncryptCookies;
 use Illuminate\Foundation\Http\Middleware\PreventRequestForgery;
@@ -29,8 +30,9 @@ class AdminPanelProvider extends PanelProvider
             ->login()
             ->brandName('EK Preloved')
             ->darkMode(false)
-            ->font('Albert Sans')
+            ->font('Inter') // screen-first font: clear at small sizes, Filament's own default
             ->favicon(asset('favicon.svg'))
+            ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): string => view('filament.readability')->render())
             ->colors([
                 'primary' => Color::hex('#933B5B'),
                 'gray' => Color::Stone,
