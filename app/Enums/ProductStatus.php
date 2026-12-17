@@ -2,7 +2,10 @@
 
 namespace App\Enums;
 
-enum ProductStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum ProductStatus: string implements HasLabel, HasColor
 {
     case Draft = 'draft';
     case PendingReview = 'pending_review';
@@ -22,5 +25,24 @@ enum ProductStatus: string
     public static function publiclyVisible(): array
     {
         return [self::Active, self::Reserved, self::Sold];
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::Draft => 'gray',
+            self::PendingReview => 'warning',
+            self::NeedsChanges => 'warning',
+            self::Active => 'success',
+            self::Reserved => 'info',
+            self::Sold => 'primary',
+            self::Rejected => 'danger',
+            self::Archived => 'gray',
+        };
     }
 }

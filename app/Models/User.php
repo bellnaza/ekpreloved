@@ -36,7 +36,7 @@ class User extends Authenticatable implements FilamentUser
     /** Only staff flagged as admin may open /admin. */
     public function canAccessPanel(Panel $panel): bool
     {
-        return $this->is_admin;
+        return (bool) $this->is_admin;
     }
 
     public function listings(): HasMany

@@ -2,7 +2,10 @@
 
 namespace App\Enums;
 
-enum OrderStatus: string
+use Filament\Support\Contracts\HasColor;
+use Filament\Support\Contracts\HasLabel;
+
+enum OrderStatus: string implements HasLabel, HasColor
 {
     case PendingPayment = 'pending_payment';
     case Paid = 'paid';
@@ -29,6 +32,25 @@ enum OrderStatus: string
             self::Shipped, self::Delivered => 'bg-sage-light text-ink',
             self::Completed => 'bg-brand text-white',
             self::Cancelled, self::Refunded => 'bg-ink/10 text-ink-muted',
+        };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
+    }
+
+    public function getColor(): string
+    {
+        return match ($this) {
+            self::PendingPayment => 'gray',
+            self::Paid => 'info',
+            self::Processing => 'info',
+            self::Shipped => 'warning',
+            self::Delivered => 'success',
+            self::Completed => 'success',
+            self::Cancelled => 'gray',
+            self::Refunded => 'danger',
         };
     }
 }

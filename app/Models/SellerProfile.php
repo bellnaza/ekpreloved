@@ -6,9 +6,11 @@ use App\Enums\SellerStatus;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Model;
+use App\Enums\ProductStatus;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
-#[Fillable(['user_id', 'shop_name', 'username', 'bio', 'avatar_path', 'commission_rate', 'bank_name', 'bank_account_name', 'bank_account_no', 'pickup_state'])]
+#[Fillable(['user_id', 'shop_name', 'username', 'bio', 'avatar_path', 'commission_rate', 'bank_name', 'bank_account_name', 'bank_account_no', 'pickup_state', 'admin_note'])]
 #[Hidden(['bank_account_no'])]
 class SellerProfile extends Model
 {
@@ -25,6 +27,16 @@ class SellerProfile extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+
+    public function listings(): HasMany
+    {
+        return $this->hasMany(Product::class, 'seller_id', 'user_id');
+    }
+
+    public function soldListings(): HasMany
+    {
+        return $this->listings()->where('status', ProductStatus::Sold);
     }
 
     public function isApproved(): bool

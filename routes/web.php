@@ -68,4 +68,9 @@ Route::post('/contact', [PageController::class, 'sendContact'])->middleware('thr
 $soon = fn (string $title) => fn () => view('pages.coming-soon', ['title' => $title]);
 
 Route::get('/sell', $soon('Sell with EK'))->name('sell');
-Route::get('/seller/sales', $soon('My sales'))->middleware('auth')->name('seller.sales');
+Route::middleware('auth')->group(function () use ($soon): void {
+    Route::get('/seller/sales', $soon('My sales'))->name('seller.sales');
+    Route::get('/seller/listings', $soon('My listings'))->name('seller.listings');
+    Route::get('/seller/listings/new', $soon('List an item'))->name('seller.listings.create');
+    Route::get('/seller/earnings', $soon('My earnings'))->name('seller.earnings');
+});

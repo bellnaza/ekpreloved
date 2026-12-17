@@ -32,7 +32,7 @@ class Category extends Model
 
     public function getSlugOptions(): SlugOptions
     {
-        return SlugOptions::create()->generateSlugsFrom('name')->saveSlugsTo('slug');
+        return SlugOptions::create()->generateSlugsFrom(fn (Category $c) => trim(($c->parent?->name ?? '').' '.$c->name))->saveSlugsTo('slug')->doNotGenerateSlugsOnUpdate();
     }
 
     public function parent(): BelongsTo

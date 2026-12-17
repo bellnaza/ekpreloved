@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum AgeGroup: string
+use Filament\Support\Contracts\HasLabel;
+
+enum AgeGroup: string implements HasLabel
 {
     case Women = 'women';
     case Men = 'men';
@@ -16,5 +18,10 @@ enum AgeGroup: string
     public function label(): string
     {
         return ucfirst($this->value);
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
     }
 }

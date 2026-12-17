@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum Condition: string
+use Filament\Support\Contracts\HasLabel;
+
+enum Condition: string implements HasLabel
 {
     case NewWithTags = 'new_with_tags';
     case LikeNew = 'like_new';
@@ -38,5 +40,10 @@ enum Condition: string
             self::Good => 'bg-sage-light text-ink',
             self::Fair => 'bg-chalk-light text-ink',
         };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
     }
 }

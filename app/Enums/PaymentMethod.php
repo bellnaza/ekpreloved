@@ -2,7 +2,9 @@
 
 namespace App\Enums;
 
-enum PaymentMethod: string
+use Filament\Support\Contracts\HasLabel;
+
+enum PaymentMethod: string implements HasLabel
 {
     case SecurePayFpx = 'securepay_fpx';
     case BankTransfer = 'bank_transfer';
@@ -13,5 +15,10 @@ enum PaymentMethod: string
             self::SecurePayFpx => 'FPX online banking',
             self::BankTransfer => 'Bank transfer',
         };
+    }
+
+    public function getLabel(): string
+    {
+        return $this->label();
     }
 }
