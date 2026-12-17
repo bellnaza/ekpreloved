@@ -1,0 +1,81 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+/*
+ | EK Preloved design tokens — see docs/FRONTEND.md §1.
+ | Olive & sage are decoration colours: never use them for body text (contrast).
+ */
+@theme {
+    --color-brand: #933B5B;        /* Amaranth */
+    --color-brand-dark: #7A2F4B;
+    --color-brand-50: #F6E8ED;
+    --color-blush: #B5728A;        /* Thulian Pink */
+    --color-sage: #AABAAE;         /* Brook Green */
+    --color-sage-light: #E4EBE6;
+    --color-chalk: #E3D6BF;        /* Chalk */
+    --color-chalk-light: #F2EBDF;
+    --color-olive: #9F9679;        /* Pomelo Olive */
+    --color-olive-dark: #5E5843;   /* footer bg: white text passes AA */
+    --color-ink: #2E2428;
+    --color-ink-muted: #6B5F57;
+    --color-paper: #FBF8F3;
+    --color-danger: #B3261E;
+
+    /* Typography inspired by filamentphp.com: Outfit headings + Albert Sans body.
+       --font-outfit / --font-albert-sans come from the Vite fonts plugin (vite.config.js). */
+    --font-display: var(--font-outfit), system-ui, sans-serif;
+    --font-sans: var(--font-albert-sans), system-ui, sans-serif;
+
+    /* Soft button tints (dark ink text on these passes WCAG AA) */
+    --color-blush-soft: #F0D5DF;
+    --color-blush-soft-hover: #E8C2D0;
+    --color-sage-soft-hover: #D3DED6;
+
+    --radius-card: 1rem;
+    --shadow-soft: 0 2px 12px rgb(46 36 40 / 0.06);
+    --shadow-lift: 0 10px 30px rgb(46 36 40 / 0.10);
+}
+
+@layer base {
+    html {
+        -webkit-tap-highlight-color: transparent;
+        scroll-behavior: smooth;
+    }
+    body {
+        @apply bg-paper text-ink font-sans antialiased;
+    }
+    h1, h2, h3, .font-display {
+        font-family: var(--font-display);
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        line-height: 1.1;
+    }
+    :focus-visible {
+        outline: 2px solid var(--color-brand);
+        outline-offset: 2px;
+        border-radius: 4px;
+    }
+    [x-cloak] { display: none !important; }
+}
+
+@layer components {
+    .container-page {
+        @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+    }
+    /* Horizontal scroll rows on mobile, with snap and hidden scrollbar */
+    .scroll-row {
+        @apply flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2;
+        scrollbar-width: none;
+    }
+    .scroll-row::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
