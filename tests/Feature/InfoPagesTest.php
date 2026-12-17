@@ -1,0 +1,46 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\ContactMessage;
+use App\Models\Page;
+use Database\Seeders\PageSeeder;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Tests\TestCase;
+
+class InfoPagesTest extends TestCase
+{
+    use RefreshDatabase;
+
+    public function test_seeded_pages_render_and_unpublished_ones_are_hidden(): void
+    {
+        $this->seed(PageSeeder::class);
+
+        foreach (['about', 'how-to-sell', 'shipping', 'returns', 'faq', 'terms', 'privacy'] as $slug) {
+            $this->get('/page/'.$slug)->assertOk();
+        }
+
+        Page::where('slug', 'faq')->update(['is_published' => false]);
+        $this->get('/page/faq')->assertNotFound();
+    }
+
+    public function test_page_body_cannot_run_scripts(): void
+    {
+        Page::create(['title' => 'X', 'slug' => 'x', 'body' => '<p onclick="alert(1)">Hi</p><script>alert(2)</script><a href="javascript:alert(3)">l</a>']);
+
+        $this->get('/page/x')->assertOk()->assertSee('Hi')
+            ->assertDontSee('onclick', false)->assertDontSee('<script>alert(2)', false)->assertDontSee('javascript:', false);
+    }
+
+    public function test_contact_form_saves_message_and_blocks_bots(): void
+    {
+        Notification::fake();
+        $data = ['name' => 'Siti', 'email' => 'siti@example.test', 'message' => 'Is the baju kurung still available?'];
+
+        $this->post('/contact', $data + ['website' => 'x'])->assertSessionHasErrors('website');
+        $this->post('/contact', $data)->assertSessionHas('success');
+
+        $this->assertSame(1, ContactMessage::count());
+    }
+}

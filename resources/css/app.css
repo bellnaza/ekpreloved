@@ -70,6 +70,21 @@
         scrollbar-width: none;
     }
     .scroll-row::-webkit-scrollbar { display: none; }
+
+    /* Long-form text written in the admin editor (About, FAQ, Terms…) */
+    .prose-ek {
+        @apply max-w-none text-[17px] leading-relaxed text-ink;
+    }
+    .prose-ek > * + * { @apply mt-4; }
+    .prose-ek h2 { @apply mt-10 text-2xl md:text-3xl; }
+    .prose-ek h3 { @apply mt-8 font-sans text-lg font-bold; }
+    .prose-ek a { @apply font-medium text-brand underline underline-offset-2; }
+    .prose-ek ul { @apply list-disc space-y-1.5 pl-6 marker:text-blush; }
+    .prose-ek ol { @apply list-decimal space-y-1.5 pl-6 marker:text-ink-muted; }
+    .prose-ek blockquote { @apply rounded-2xl bg-chalk-light px-5 py-4 text-ink-muted; }
+    .prose-ek strong { @apply font-bold; }
+    .prose-ek table { @apply w-full text-left text-sm; }
+    .prose-ek th, .prose-ek td { @apply border-b border-chalk py-2 pr-4; }
 }
 
 @media (prefers-reduced-motion: reduce) {

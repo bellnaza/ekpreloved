@@ -9,7 +9,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(CategorySeeder::class);
+        $this->call([CategorySeeder::class, PageSeeder::class]);
 
         if (app()->isLocal()) {
             // Local-only admin. Production admin is created with real credentials at go-live.

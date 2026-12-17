@@ -4,6 +4,7 @@ use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\OrderStatusController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShopController;
@@ -56,6 +57,11 @@ Route::middleware('auth')->group(function (): void {
     });
 });
 
+// Information pages & contact
+Route::get('/page/{slug}', [PageController::class, 'show'])->name('page.show');
+Route::get('/contact', [PageController::class, 'contact'])->name('contact');
+Route::post('/contact', [PageController::class, 'sendContact'])->middleware('throttle:5,10')->name('contact.send');
+
 /*
  | Planned pages show a friendly "coming soon" screen until each one is built.
  */
@@ -63,4 +69,3 @@ $soon = fn (string $title) => fn () => view('pages.coming-soon', ['title' => $ti
 
 Route::get('/sell', $soon('Sell with EK'))->name('sell');
 Route::get('/seller/sales', $soon('My sales'))->middleware('auth')->name('seller.sales');
-Route::get('/page/{slug}', $soon('Information'))->name('page.show');
