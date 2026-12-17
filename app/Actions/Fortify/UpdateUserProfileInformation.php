@@ -22,6 +22,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
     {
         Validator::make($input, [
             'name' => ['required', 'string', 'max:255'],
+            'phone' => ['nullable', 'regex:/^[0-9+\s-]{8,20}$/'],
 
             'email' => [
                 'required',
@@ -38,6 +39,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
         } else {
             $user->forceFill([
                 'name' => $input['name'],
+                'phone' => $input['phone'] ?? null,
                 'email' => $input['email'],
             ])->save();
         }
@@ -52,6 +54,7 @@ class UpdateUserProfileInformation implements UpdatesUserProfileInformation
     {
         $user->forceFill([
             'name' => $input['name'],
+                'phone' => $input['phone'] ?? null,
             'email' => $input['email'],
             'email_verified_at' => null,
         ])->save();

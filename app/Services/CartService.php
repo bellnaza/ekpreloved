@@ -75,9 +75,9 @@ final class CartService
         return null;
     }
 
-    public function remove(Product $product): void
+    public function remove(Product|int $product): void
     {
-        $this->cart()?->items()->where('product_id', $product->id)->delete();
+        $this->cart()?->items()->where('product_id', $product instanceof Product ? $product->id : $product)->delete();
     }
 
     public function clear(): void

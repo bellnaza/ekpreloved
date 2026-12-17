@@ -18,6 +18,13 @@ return [
         'key' => env('POSTMARK_API_KEY'),
     ],
 
+    'securepay' => [
+        'uid' => env('SECUREPAY_UID'),
+        'auth_token' => env('SECUREPAY_AUTH_TOKEN'),
+        'checksum_token' => env('SECUREPAY_CHECKSUM_TOKEN'),
+        'sandbox' => env('SECUREPAY_SANDBOX', true),
+    ],
+
     'resend' => [
         'key' => env('RESEND_API_KEY'),
     ],

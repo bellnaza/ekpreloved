@@ -12,7 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        //
+        // SecurePay posts back from its own domain, so it cannot send our CSRF token.
+        // These endpoints are protected by the HMAC checksum instead.
+        $middleware->validateCsrfTokens(except: ['payment/securepay/callback', 'payment/securepay/return']);
+        // cPanel / Cloudflare sit in front of the app
+        $middleware->trustProxies(at: '*');
     })
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(

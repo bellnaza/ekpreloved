@@ -1,10 +1,14 @@
 <?php
 
+use App\Http\Controllers\AccountController;
 use App\Http\Controllers\CartController;
 use App\Http\Controllers\HomeController;
+use App\Http\Controllers\OrderStatusController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProductController;
 use App\Http\Controllers\ShopController;
 use App\Http\Controllers\WishlistController;
+use App\Livewire\Checkout;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
@@ -14,24 +18,49 @@ Route::get('/shop', [ShopController::class, 'index'])->name('shop.index');
 Route::get('/shop/{category:slug}', [ShopController::class, 'category'])->name('shop.category');
 Route::get('/item/{product:slug}', [ProductController::class, 'show'])->name('product.show');
 
-// Cart (guests allowed)
+// Cart & checkout (guests allowed)
 Route::get('/cart', [CartController::class, 'index'])->name('cart');
 Route::post('/cart/{product:slug}', [CartController::class, 'add'])->middleware('throttle:30,1')->name('cart.add');
 Route::delete('/cart/{product:slug}', [CartController::class, 'remove'])->name('cart.remove');
+Route::get('/checkout', Checkout::class)->name('checkout');
+
+// Payment. Links to a specific order are signed, so guests can use them
+// but nobody can guess someone else's order.
+Route::middleware('signed')->group(function (): void {
+    Route::get('/checkout/pay/{order}', [PaymentController::class, 'pay'])->name('payment.pay');
+    Route::get('/payment/securepay/cancel/{order}', [PaymentController::class, 'cancel'])->name('payment.securepay.cancel');
+    Route::get('/order/{order}', OrderStatusController::class)->name('order.status');
+});
+// SecurePay posts to these from its own servers / the bank page (CSRF-exempt in bootstrap/app.php)
+Route::post('/payment/securepay/callback', [PaymentController::class, 'callback'])->middleware('throttle:60,1')->name('payment.securepay.callback');
+Route::match(['get', 'post'], '/payment/securepay/return', [PaymentController::class, 'return'])->name('payment.securepay.return');
+if (app()->isLocal()) {
+    Route::post('/payment/simulate/{order}', [PaymentController::class, 'simulate'])->name('payment.simulate');
+}
 
 // Logged-in customers
 Route::middleware('auth')->group(function (): void {
-    Route::get('/wishlist', [WishlistController::class, 'index'])->name('wishlist');
+    Route::get('/account/saved', [WishlistController::class, 'index'])->name('wishlist');
     Route::post('/wishlist/{product:slug}', [WishlistController::class, 'toggle'])->name('wishlist.toggle');
+
+    Route::prefix('account')->name('account')->controller(AccountController::class)->group(function (): void {
+        Route::get('/', 'index');
+        Route::get('/orders', 'orders')->name('.orders');
+        Route::get('/orders/{order}', 'showOrder')->name('.orders.show');
+        Route::post('/parcels/{sellerOrder}/received', 'received')->name('.parcels.received');
+        Route::post('/parcels/{sellerOrder}/problem', 'dispute')->name('.parcels.dispute');
+        Route::get('/addresses', 'addresses')->name('.addresses');
+        Route::post('/addresses', 'storeAddress')->name('.addresses.store');
+        Route::delete('/addresses/{address}', 'destroyAddress')->name('.addresses.destroy');
+        Route::get('/profile', 'profile')->name('.profile');
+    });
 });
 
 /*
- | Planned pages (docs/FRONTEND.md §3) show a friendly "coming soon"
- | screen until each one is built.
+ | Planned pages show a friendly "coming soon" screen until each one is built.
  */
 $soon = fn (string $title) => fn () => view('pages.coming-soon', ['title' => $title]);
 
-Route::get('/checkout', $soon('Checkout'))->name('checkout');
 Route::get('/sell', $soon('Sell with EK'))->name('sell');
-Route::get('/account', $soon('My account'))->middleware('auth')->name('account');
+Route::get('/seller/sales', $soon('My sales'))->middleware('auth')->name('seller.sales');
 Route::get('/page/{slug}', $soon('Information'))->name('page.show');
