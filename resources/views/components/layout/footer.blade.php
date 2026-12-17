@@ -1,7 +1,7 @@
 <footer class="mt-16 bg-olive-dark text-white/90">
     <div class="container-page grid gap-10 py-12 md:grid-cols-4 md:py-16">
         <div class="md:col-span-1">
-            <p class="flex items-baseline gap-1.5"><span class="font-display text-3xl text-white">EK</span><span class="text-[11px] font-medium uppercase tracking-[.32em]">Preloved</span></p>
+            <img src="{{ asset('images/logo-light.png') }}" alt="EK Preloved" class="h-10 w-auto">
             <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/80">Loved once, loved again. Quality-checked preloved fashion and home finds, delivered across Malaysia.</p>
             <div class="mt-5 flex gap-2">
                 @foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'music' => 'TikTok'] as $icon => $label)
