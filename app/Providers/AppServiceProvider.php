@@ -18,6 +18,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
+        // Older MySQL/MariaDB on shared hosting: keep indexed text columns under the 1000-byte key limit.
+        \Illuminate\Support\Facades\Schema::defaultStringLength(191);
+
         // Category menu is on every page: cache it for 10 minutes.
         View::composer('components.layout.header', fn ($view) => $view->with('cartCount', app(CartService::class)->count()));
 
