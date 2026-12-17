@@ -69,6 +69,17 @@ class AdminPanelTest extends TestCase
         }
     }
 
+    public function test_dashboard_lists_parcels_to_post_with_a_link_to_the_order(): void
+    {
+        $order = $this->paidOrder(); // demo items are EK stock, so this parcel is ours to post
+
+        Livewire::test(\App\Filament\Widgets\ParcelsToPost::class)
+            ->assertOk()
+            ->assertSee($order->order_no)
+            ->assertSee('Perak')
+            ->assertSee(route('filament.admin.resources.orders.view', $order), escape: false);
+    }
+
     public function test_admin_can_ship_a_parcel_and_buyer_is_emailed(): void
     {
         $order = $this->paidOrder();

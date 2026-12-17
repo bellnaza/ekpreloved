@@ -27,14 +27,14 @@ class ParcelsToPost extends TableWidget
             ->emptyStateIcon('heroicon-o-check-badge')
             ->columns([
                 TextColumn::make('order.order_no')->label('Order')->weight('bold'),
-                TextColumn::make('order.name')->label('Buyer')->description(fn ($r) => $r->order->shipping_address['state'] ?? null),
+                TextColumn::make('order.name')->label('Buyer')->description(fn (SellerOrder $record) => $record->order->shipping_address['state'] ?? null),
                 TextColumn::make('items.title')->label('Items')->listWithLineBreaks(),
                 TextColumn::make('subtotal')->formatStateUsing(fn ($state) => Money::format($state)),
                 TextColumn::make('order.paid_at')->label('Paid')->since(),
             ])
             ->recordActions([
                 Action::make('open')->label('Open & ship')->icon('heroicon-o-truck')
-                    ->url(fn ($r) => route('filament.admin.resources.orders.view', $r->order)),
+                    ->url(fn (SellerOrder $record) => route('filament.admin.resources.orders.view', $record->order)),
             ])
             ->paginated([5]);
     }
