@@ -7,7 +7,7 @@
     $category = $product->category;
     $measureLabels = ['chest' => 'Chest (pit to pit)', 'length' => 'Length', 'waist' => 'Waist', 'hip' => 'Hip', 'sleeve' => 'Sleeve', 'inseam' => 'Inseam'];
 @endphp
-<x-layouts.app :title="$product->title" :description="str($product->description)->limit(155)">
+<x-layouts.app :title="$product->title" :description="\App\Support\Money::format($product->price).' · '.str($product->description)->limit(130)" :image="$product->images->first()?->url()">
     <div class="container-page pt-4 md:pt-8">
         <nav aria-label="Breadcrumb" class="text-xs text-ink-muted">
             <ol class="flex flex-wrap items-center gap-1">
