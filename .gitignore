@@ -14,7 +14,7 @@
 /.zed
 /auth.json
 /node_modules
-/public/build
+# /public/build is committed: cPanel has no Node.js, so the built CSS/JS ship with the code
 /public/css/filament
 /public/fonts-manifest.dev.json
 /public/fonts/filament

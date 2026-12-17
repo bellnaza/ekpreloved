@@ -1,0 +1,61 @@
+{
+  "_albert-sans-400-normal-1PQZqV1o.woff2": {
+    "file": "assets/albert-sans-400-normal-1PQZqV1o.woff2",
+    "src": "_albert-sans-400-normal-1PQZqV1o.woff2"
+  },
+  "_albert-sans-400-normal-CesMP4Nj.woff": {
+    "file": "assets/albert-sans-400-normal-CesMP4Nj.woff",
+    "src": "_albert-sans-400-normal-CesMP4Nj.woff"
+  },
+  "_albert-sans-500-normal-CItXc8sT.woff": {
+    "file": "assets/albert-sans-500-normal-CItXc8sT.woff",
+    "src": "_albert-sans-500-normal-CItXc8sT.woff"
+  },
+  "_albert-sans-500-normal-CmxtX9KC.woff2": {
+    "file": "assets/albert-sans-500-normal-CmxtX9KC.woff2",
+    "src": "_albert-sans-500-normal-CmxtX9KC.woff2"
+  },
+  "_albert-sans-700-normal-CZU4hHRi.woff": {
+    "file": "assets/albert-sans-700-normal-CZU4hHRi.woff",
+    "src": "_albert-sans-700-normal-CZU4hHRi.woff"
+  },
+  "_albert-sans-700-normal-DzMU317f.woff2": {
+    "file": "assets/albert-sans-700-normal-DzMU317f.woff2",
+    "src": "_albert-sans-700-normal-DzMU317f.woff2"
+  },
+  "_fonts-qXFhnfap.css": {
+    "file": "assets/fonts-qXFhnfap.css",
+    "src": "_fonts-qXFhnfap.css"
+  },
+  "_outfit-500-normal-ClnHRwRh.woff": {
+    "file": "assets/outfit-500-normal-ClnHRwRh.woff",
+    "src": "_outfit-500-normal-ClnHRwRh.woff"
+  },
+  "_outfit-500-normal-DKnIMDSk.woff2": {
+    "file": "assets/outfit-500-normal-DKnIMDSk.woff2",
+    "src": "_outfit-500-normal-DKnIMDSk.woff2"
+  },
+  "_outfit-600-normal-B7SfZ07L.woff2": {
+    "file": "assets/outfit-600-normal-B7SfZ07L.woff2",
+    "src": "_outfit-600-normal-B7SfZ07L.woff2"
+  },
+  "_outfit-600-normal-BEfTtDA7.woff": {
+    "file": "assets/outfit-600-normal-BEfTtDA7.woff",
+    "src": "_outfit-600-normal-BEfTtDA7.woff"
+  },
+  "resources/css/app.css": {
+    "file": "assets/app-BKswWeLj.css",
+    "name": "app",
+    "names": [
+      "app.css"
+    ],
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-BvRk9kiK.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}
