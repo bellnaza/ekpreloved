@@ -15,9 +15,8 @@
             </button>
 
             {{-- Logo --}}
-            <a href="{{ route('home') }}" class="flex flex-1 items-baseline justify-center gap-1.5 md:flex-none md:justify-start" aria-label="EK Preloved home">
-                <span class="font-display text-[26px] leading-none text-brand md:text-[30px]">EK</span>
-                <span class="text-[11px] font-medium uppercase leading-none tracking-[.32em] text-ink">Preloved</span>
+            <a href="{{ route('home') }}" class="flex flex-1 items-center justify-center md:flex-none md:justify-start" aria-label="EK Preloved home">
+                <img src="{{ asset('images/logo.png') }}" alt="EK Preloved" width="889" height="307" class="h-9 w-auto md:h-10">
             </a>
 
             {{-- Desktop: category nav --}}

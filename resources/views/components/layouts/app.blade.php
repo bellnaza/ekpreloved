@@ -6,7 +6,8 @@
     <meta name="theme-color" content="#933B5B">
     <title>{{ isset($title) ? $title.' · ' : '' }}EK Preloved — Loved once, loved again</title>
     <meta name="description" content="{{ $description ?? 'Preloved clothing for women, men and kids, plus household items. Quality-checked, honestly described, delivered across Malaysia.' }}">
-    <link rel="icon" href="{{ asset('favicon.svg') }}" type="image/svg+xml">
+    <link rel="icon" href="{{ asset('favicon.png') }}" type="image/png">
+    <link rel="apple-touch-icon" href="{{ asset('apple-touch-icon.png') }}">
     @fonts
     @vite(['resources/css/app.css', 'resources/js/app.js'])
     @livewireStyles

@@ -31,7 +31,9 @@ class AdminPanelProvider extends PanelProvider
             ->brandName('EK Preloved')
             ->darkMode(false)
             ->font('Inter') // screen-first font: clear at small sizes, Filament's own default
-            ->favicon(asset('favicon.svg'))
+            ->favicon(asset('favicon.png'))
+            ->brandLogo(asset('images/logo.png'))
+            ->brandLogoHeight('2.25rem')
             ->renderHook(PanelsRenderHook::STYLES_AFTER, fn (): string => view('filament.readability')->render())
             ->colors([
                 'primary' => Color::hex('#933B5B'),

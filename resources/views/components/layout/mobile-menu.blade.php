@@ -6,7 +6,7 @@
          x-transition:leave="transition duration-150 ease-in" x-transition:leave-start="translate-x-0" x-transition:leave-end="-translate-x-full"
          class="absolute inset-y-0 left-0 flex w-[86%] max-w-sm flex-col bg-paper shadow-lift">
         <div class="flex h-16 items-center justify-between border-b border-chalk px-4">
-            <span class="flex items-baseline gap-1.5"><span class="font-display text-2xl text-brand">EK</span><span class="text-[11px] font-medium uppercase tracking-[.32em]">Preloved</span></span>
+            <img src="{{ asset('images/logo.png') }}" alt="EK Preloved" width="889" height="307" class="h-8 w-auto">
             <button type="button" class="-mr-2 grid size-11 place-items-center rounded-full" @click="menuOpen = false" aria-label="Close menu"><x-ui.icon name="x" /></button>
         </div>
 
