@@ -1,4 +1,6 @@
-#!/usr/bin/env bash
+# This server's PHP (cPanel), falling back to whatever is on PATH.
+PHP="${PHP:-/usr/local/bin/php}"
+[ -x "$PHP" ] || PHP="$(command -v php)"#!/usr/bin/env bash
 # Deploys EK Preloved from the cPanel git clone into the subdomain folder.
 # Usage (called by .cpanel.yml): bash deploy/cpanel-deploy.sh /home/USER/public_html/SUBDOMAIN
 set -euo pipefail
