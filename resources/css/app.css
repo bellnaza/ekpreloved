@@ -19,7 +19,7 @@
     --color-olive: #9F9679;        /* Pomelo Olive */
     --color-olive-dark: #5E5843;   /* footer bg: white text passes AA */
     --color-ink: #2E2428;
-    --color-ink-muted: #6B5F57;
+    --color-ink-muted: #574C46; /* darker for easier reading on the cream background */
     --color-paper: #FBF8F3;
     --color-danger: #B3261E;
 
@@ -44,7 +44,11 @@
         scroll-behavior: smooth;
     }
     body {
-        @apply bg-paper text-ink font-sans antialiased;
+        @apply bg-paper text-ink font-sans;
+        /* Normal-weight text on Mac (antialiased drew letters thin and sharp). */
+        -webkit-font-smoothing: auto;
+        -moz-osx-font-smoothing: auto;
+        text-rendering: optimizeLegibility;
     }
     h1, h2, h3, .font-display {
         font-family: var(--font-display);
