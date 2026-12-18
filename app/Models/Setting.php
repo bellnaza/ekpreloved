@@ -45,6 +45,12 @@ class Setting extends Model
     {
         $all = Cache::rememberForever('settings', fn () => static::query()->pluck('value', 'key')->all());
 
+        // A text setting that was saved empty stays empty (e.g. hiding the announcement bar);
+        // only settings never saved fall back to their default.
+        if (array_key_exists($key, $all) && $all[$key] === null && is_string(self::DEFAULTS[$key] ?? null)) {
+            return '';
+        }
+
         return $all[$key] ?? $default ?? (self::DEFAULTS[$key] ?? null);
     }
 

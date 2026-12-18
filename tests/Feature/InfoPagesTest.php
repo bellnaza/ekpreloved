@@ -49,7 +49,7 @@ class InfoPagesTest extends TestCase
         \App\Models\Setting::put('announcement', 'Raya sale: 20% off kurung');
         $this->get('/')->assertSee('Raya sale: 20% off kurung');
 
-        \App\Models\Setting::put('announcement', '');
-        $this->get('/')->assertDontSee('Raya sale');
+        \App\Models\Setting::put('announcement', null); // what the Settings form saves for an empty box
+        $this->get('/')->assertDontSee('Raya sale')->assertDontSee('Free shipping on orders above');
     }
 }
