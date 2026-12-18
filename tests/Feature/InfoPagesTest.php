@@ -62,4 +62,18 @@ class InfoPagesTest extends TestCase
         $this->assertGuest();
         $this->get($url)->assertOk();
     }
+
+    public function test_new_customers_get_a_welcome_email(): void
+    {
+        \Illuminate\Support\Facades\Notification::fake();
+
+        $this->post('/register', ['name' => 'Siti Aminah', 'email' => 'siti@example.test', 'password' => 'password-123', 'password_confirmation' => 'password-123']);
+
+        $user = \App\Models\User::where('email', 'siti@example.test')->firstOrFail();
+        \Illuminate\Support\Facades\Notification::assertSentTo($user, \App\Notifications\WelcomeToEk::class, function ($n) use ($user) {
+            $html = (string) $n->toMail($user)->render();
+
+            return str_contains($html, 'Hi Siti,') && str_contains($html, 'Send them to us');
+        });
+    }
 }

@@ -32,6 +32,9 @@ class FortifyServiceProvider extends ServiceProvider
         Fortify::resetPasswordView(fn (Request $request) => view('pages.auth.reset-password', ['request' => $request]));
 
         // Move the guest cart (id kept in session data) into the user's cart.
+        // Welcome email for every new account (queued, so sign-up stays fast).
+        Event::listen(\Illuminate\Auth\Events\Registered::class, fn ($event) => $event->user->notify(new \App\Notifications\WelcomeToEk));
+
         Event::listen(Login::class, function (Login $event): void {
             app(CartService::class)->mergeGuestCart($event->user);
             $event->user->forceFill(['last_login_at' => now()])->saveQuietly();
