@@ -7,7 +7,11 @@
 <x-layouts.app>
     {{-- 1. Hero: the products are the first thing you see --}}
     <section class="container-page pt-4 md:pt-8">
-        <div class="overflow-hidden rounded-[1.75rem] bg-chalk-light">
+        <div class="relative isolate overflow-hidden rounded-[1.75rem] bg-chalk-light">
+            {{-- Floating leaves behind the product cards: slow drift (CSS) + scroll parallax (app.js) --}}
+            <div class="pointer-events-none absolute inset-x-0 bottom-0 top-[45%] -z-10 md:inset-y-0 md:left-auto md:-right-[12%] md:w-[70%]" data-parallax="0.18" aria-hidden="true">
+                <img src="{{ asset('images/leaf-effect.webp') }}" alt="" width="1200" height="584" class="leaf-drift absolute top-1/2 w-full md:top-[58%]">
+            </div>
             <div class="grid items-center gap-6 p-5 sm:p-8 md:grid-cols-[1.05fr_1fr] md:gap-10 md:p-12">
                 <div>
                     <p class="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-medium text-brand">
