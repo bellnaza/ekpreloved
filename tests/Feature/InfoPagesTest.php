@@ -88,4 +88,14 @@ class InfoPagesTest extends TestCase
         $this->assertSame('removed-'.$old->id.'-back@example.test', \App\Models\User::withTrashed()->find($old->id)->email);
         $this->assertAuthenticated();
     }
+
+    public function test_live_banners_show_on_the_home_page(): void
+    {
+        \App\Models\Banner::insert([
+            ['title' => 'Raya collection is here', 'cta_label' => 'Shop Raya', 'cta_url' => '/shop', 'is_active' => true, 'ends_at' => null, 'position' => 'home_hero', 'sort_order' => 0, 'created_at' => now(), 'updated_at' => now()],
+            ['title' => 'Old sale', 'cta_label' => null, 'cta_url' => null, 'is_active' => true, 'ends_at' => now()->subDay(), 'position' => 'home_hero', 'sort_order' => 1, 'created_at' => now(), 'updated_at' => now()],
+        ]);
+
+        $this->get('/')->assertSee('Raya collection is here')->assertSee('Shop Raya')->assertDontSee('Old sale');
+    }
 }

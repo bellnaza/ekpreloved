@@ -44,6 +44,33 @@
         </div>
     </section>
 
+    {{-- 1b. Promo banners from Admin → Banners (only live ones; several = swipe row) --}}
+    @if ($banners->isNotEmpty())
+        <section class="container-page mt-6 md:mt-10" aria-label="Promotions">
+            <div class="{{ $banners->count() > 1 ? 'scroll-row' : '' }}">
+                @foreach ($banners as $banner)
+                    @php $link = $banner->cta_url ?: route('shop.index'); @endphp
+                    <a href="{{ $link }}" class="group relative block shrink-0 snap-start overflow-hidden rounded-[1.5rem] bg-brand {{ $banners->count() > 1 ? 'w-[88%] md:w-[70%]' : 'w-full' }}">
+                        @if ($banner->imageUrl())
+                            <img src="{{ $banner->imageUrl() }}" alt="" loading="lazy" onerror="this.remove()" class="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-[1.03]">
+                        @endif
+                        <div class="relative flex aspect-[16/10] flex-col justify-end bg-gradient-to-r from-ink/75 via-ink/35 to-transparent p-6 text-white sm:aspect-[21/8] md:p-10">
+                            <h2 class="max-w-md text-2xl leading-tight text-white md:text-4xl">{{ $banner->title }}</h2>
+                            @if ($banner->subtitle)
+                                <p class="mt-2 max-w-md text-sm text-white/90 md:text-base">{{ $banner->subtitle }}</p>
+                            @endif
+                            @if ($banner->cta_label)
+                                <span class="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-white px-5 py-2.5 text-sm font-medium text-brand group-hover:bg-chalk-light">
+                                    {{ $banner->cta_label }} <x-ui.icon name="arrow-right" size="16" />
+                                </span>
+                            @endif
+                        </div>
+                    </a>
+                @endforeach
+            </div>
+        </section>
+    @endif
+
     {{-- 2. Shop by category --}}
     <section class="container-page mt-14 md:mt-20" aria-labelledby="cat-heading">
         <x-section-heading title="Shop by category" id="cat-heading" />
