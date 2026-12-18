@@ -7,6 +7,7 @@ use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Notifications\Messages\MailMessage;
 use Illuminate\Notifications\Notification;
+use Illuminate\Support\HtmlString;
 
 /** Sent once, right after someone creates an account. */
 class WelcomeToEk extends Notification implements ShouldQueue
@@ -26,7 +27,8 @@ class WelcomeToEk extends Notification implements ShouldQueue
 
         return (new MailMessage)
             ->subject('Welcome to EK Preloved 💕')
-            ->greeting('Hi '.str($notifiable->name)->before(' ').',')
+            // Banner on top (the same artwork as the social share image), then the greeting.
+            ->greeting(new HtmlString('<a href="'.e(route('home')).'"><img src="'.e(asset('images/og-image.jpg')).'" alt="EK Preloved: Loved once, loved again" width="570" style="display:block; width:100%; max-width:570px; height:auto; border-radius:14px; margin:0 0 24px;"></a>Hi '.e(str($notifiable->name)->before(' ')).','))
             ->line('Thank you for joining EK Preloved, where good clothes and home finds get a second life.')
             ->line('Every piece is checked by hand, honestly described (flaws included), and delivered across Malaysia. Pay safely with FPX online banking.')
             ->action('Start browsing', route('shop.index'))
