@@ -11,7 +11,7 @@ class EnsureApprovedSeller
 {
     public function handle(Request $request, Closure $next): Response
     {
-        if (! $request->user()?->isApprovedSeller()) {
+        if (! \App\Models\Setting::marketplaceOn() || ! $request->user()?->isApprovedSeller()) {
             return redirect()->route('sell');
         }
 

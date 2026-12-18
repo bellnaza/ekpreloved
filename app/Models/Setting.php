@@ -23,6 +23,7 @@ class Setting extends Model
         'reservation_minutes' => 15,
         'auto_complete_days' => 3,
         'guest_checkout' => true,
+        'marketplace_enabled' => false, // off: people sell their items to EK instead of listing them
         'bank_transfer_enabled' => false,
         'bank_details' => '',
         'contact_email' => 'hello@ekpreloved.com',
@@ -45,6 +46,12 @@ class Setting extends Model
         $all = Cache::rememberForever('settings', fn () => static::query()->pluck('value', 'key')->all());
 
         return $all[$key] ?? $default ?? (self::DEFAULTS[$key] ?? null);
+    }
+
+    /** Customers can open their own seller shop (marketplace). Off = "Sell to EK" mode. */
+    public static function marketplaceOn(): bool
+    {
+        return (bool) static::get('marketplace_enabled');
     }
 
     /** Official social accounts for the footer and emails; an empty field falls back to the @ekpreloved default. */

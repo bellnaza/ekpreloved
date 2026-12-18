@@ -36,6 +36,18 @@ class SellerJourneyTest extends TestCase
         Notification::fake();
         Storage::fake('public');
         $this->seed(CategorySeeder::class);
+        \App\Models\Setting::put('marketplace_enabled', true);
+    }
+
+    public function test_when_marketplace_is_off_sell_page_invites_people_to_sell_to_ek(): void
+    {
+        \App\Models\Setting::put('marketplace_enabled', false);
+        $user = User::factory()->create();
+
+        $this->get('/sell')->assertOk()->assertSee('Sell to EK')->assertDontSee('Apply to sell');
+        $this->actingAs($user)->get('/sell/apply')->assertRedirect('/sell');
+        $this->post('/sell/apply', ['shop_name' => 'Nope Shop'])->assertForbidden();
+        $this->get('/seller')->assertRedirect('/sell');
     }
 
     private function applyAndApprove(): User

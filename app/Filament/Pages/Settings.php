@@ -54,6 +54,8 @@ class Settings extends Page
                     Select::make('pickup_state')->label('You post parcels from')->options(array_combine(Malaysia::STATES, Malaysia::STATES)),
                 ]),
                 Tab::make('Sellers')->icon('heroicon-o-user-group')->columns(3)->schema([
+                    Toggle::make('marketplace_enabled')->label('Customers can open their own seller shop')->columnSpanFull()
+                        ->helperText('Off: the Sell page invites people to send their items to EK Preloved; you check them and buy the ones you want. Seller accounts and applications are paused.'),
                     TextInput::make('commission_rate')->label('Commission on each sale')->numeric()->minValue(0)->maxValue(50)->suffix('%')->required()
                         ->helperText('Applies to new orders. You can set a different rate per seller.'),
                     MoneyInput::make('payout_minimum')->label('Minimum payout')->required(),

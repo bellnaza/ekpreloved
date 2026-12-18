@@ -18,6 +18,12 @@ final class SellController extends Controller
     /** Public "Sell with EK" page. Approved sellers go straight to their dashboard. */
     public function landing(Request $request): View|RedirectResponse
     {
+        if (! Setting::marketplaceOn()) {
+            $whatsapp = preg_replace('/\D/', '', (string) Setting::get('contact_whatsapp'));
+
+            return view('pages.sell.to-ek', ['whatsapp' => $whatsapp ? preg_replace('/^0/', '60', $whatsapp) : null]);
+        }
+
         if ($request->user()?->isApprovedSeller()) {
             return redirect()->route('seller.dashboard');
         }
@@ -31,6 +37,10 @@ final class SellController extends Controller
 
     public function apply(Request $request): View|RedirectResponse
     {
+        if (! Setting::marketplaceOn()) {
+            return redirect()->route('sell');
+        }
+
         if ($request->user()->sellerProfile) {
             return redirect()->route('sell');
         }
@@ -41,7 +51,7 @@ final class SellController extends Controller
     public function store(Request $request): RedirectResponse
     {
         $user = $request->user();
-        abort_if($user->sellerProfile !== null, 403);
+        abort_if(! Setting::marketplaceOn() || $user->sellerProfile !== null, 403);
 
         $data = $request->validate([
             'shop_name' => ['required', 'string', 'min:3', 'max:40', Rule::unique('seller_profiles', 'shop_name')],
