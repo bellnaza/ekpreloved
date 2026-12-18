@@ -131,22 +131,23 @@
         </div>
     </section>
 
-    {{-- 7. Sell with EK --}}
+    {{-- 7. Sell with EK (marketplace) or Sell to us (EK buys the items) --}}
+    @php $market = \App\Models\Setting::marketplaceOn(); @endphp
     <section class="container-page mt-14 md:mt-20" aria-labelledby="sell-heading">
         <div class="relative overflow-hidden rounded-[1.75rem] bg-chalk px-6 py-10 md:grid md:grid-cols-[1.2fr_1fr] md:items-center md:px-12 md:py-14">
             <div class="relative z-10">
-                <p class="text-xs font-medium uppercase tracking-[.18em] text-ink-muted">Sell with EK</p>
+                <p class="text-xs font-medium uppercase tracking-[.18em] text-ink-muted">{{ $market ? 'Sell with EK' : 'Sell to us' }}</p>
                 <h2 id="sell-heading" class="mt-2 text-3xl text-ink md:text-4xl">Turn your wardrobe into extra income</h2>
-                <p class="mt-3 max-w-md text-ink-muted">Snap a few photos, set your price, and we'll handle the rest. You get paid when your item is delivered.</p>
+                <p class="mt-3 max-w-md text-ink-muted">{{ $market ? "Snap a few photos, set your price, and we'll handle the rest. You get paid when your item is delivered." : "Send us the clothes and home items you no longer use. We check every piece and buy the ones in good condition." }}</p>
                 <ol class="mt-6 grid gap-3 text-sm sm:grid-cols-3">
-                    @foreach (['Upload photos', 'We approve it', 'Get paid'] as $n => $step)
+                    @foreach ($market ? ['Upload photos', 'We approve it', 'Get paid'] : ['Tell us what you have', 'We check it', 'Get paid'] as $n => $step)
                         <li class="flex items-center gap-3 rounded-xl bg-white/70 px-3 py-2.5">
                             <span class="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-xs font-bold text-white">{{ $n + 1 }}</span>
                             <span class="font-medium text-ink">{{ $step }}</span>
                         </li>
                     @endforeach
                 </ol>
-                <x-ui.button :href="route('sell')" variant="light" icon="arrow-right" class="mt-7">Start selling</x-ui.button>
+                <x-ui.button :href="route('sell')" variant="light" icon="arrow-right" class="mt-7">{{ $market ? 'Start selling' : 'Sell to us' }}</x-ui.button>
             </div>
             <div class="pointer-events-none mt-8 hidden grid-cols-2 gap-3 md:mt-0 md:grid" aria-hidden="true">
                 <img src="{{ asset('demo/bag-2.svg') }}" alt="" class="aspect-[4/5] rounded-2xl object-cover shadow-soft" loading="lazy">

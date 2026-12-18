@@ -52,7 +52,7 @@
                 <button type="button" class="grid size-11 place-items-center rounded-full md:hidden" @click="searchOpen = !searchOpen" :aria-expanded="searchOpen" aria-label="Search">
                     <x-ui.icon name="search" />
                 </button>
-                <a href="{{ route('sell') }}" class="mr-1 hidden h-10 items-center rounded-full border border-blush px-4 text-sm font-medium text-brand hover:bg-brand-50 xl:inline-flex">Sell with us</a>
+                <a href="{{ route('sell') }}" class="mr-1 hidden h-10 items-center rounded-full border border-blush px-4 text-sm font-medium text-brand hover:bg-brand-50 xl:inline-flex">{{ \App\Models\Setting::marketplaceOn() ? 'Sell with us' : 'Sell to us' }}</a>
                 <a href="{{ auth()->check() ? route('account') : route('login') }}" class="hidden size-11 place-items-center rounded-full hover:bg-chalk-light md:grid" aria-label="{{ auth()->check() ? 'My account' : 'Log in' }}"><x-ui.icon name="user" /></a>
                 <a href="{{ route('wishlist') }}" class="hidden size-11 place-items-center rounded-full hover:bg-chalk-light md:grid" aria-label="Wishlist"><x-ui.icon name="heart" /></a>
                 <a href="{{ route('cart') }}" class="relative grid size-11 place-items-center rounded-full hover:bg-chalk-light" aria-label="Cart, {{ $cartCount }} items">
