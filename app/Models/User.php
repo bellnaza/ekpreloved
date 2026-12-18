@@ -23,6 +23,19 @@ class User extends Authenticatable implements FilamentUser
     /** @use HasFactory<UserFactory> */
     use HasFactory, HasRoles, Notifiable, SoftDeletes;
 
+    /** Prefix given to the email of a removed account, so the address can sign up again. */
+    public const REMOVED_PREFIX = 'removed-';
+
+    protected static function booted(): void
+    {
+        // Removing a customer keeps the record (their orders stay linked) but frees the email address.
+        static::softDeleted(function (User $user): void {
+            if (! str_starts_with($user->email, self::REMOVED_PREFIX)) {
+                $user->forceFill(['email' => self::REMOVED_PREFIX.$user->id.'-'.$user->email])->saveQuietly();
+            }
+        });
+    }
+
     protected function casts(): array
     {
         return [

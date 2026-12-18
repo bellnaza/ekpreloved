@@ -76,4 +76,16 @@ class InfoPagesTest extends TestCase
             return str_contains($html, 'Hi Siti,') && str_contains($html, 'Send them to us');
         });
     }
+
+    public function test_a_removed_customer_can_register_again_with_the_same_email(): void
+    {
+        $old = \App\Models\User::factory()->create(['email' => 'back@example.test']);
+        $old->delete();
+
+        $this->post('/register', ['name' => 'Back Again', 'email' => 'back@example.test', 'password' => 'password-123', 'password_confirmation' => 'password-123'])
+            ->assertSessionHasNoErrors();
+
+        $this->assertSame('removed-'.$old->id.'-back@example.test', \App\Models\User::withTrashed()->find($old->id)->email);
+        $this->assertAuthenticated();
+    }
 }
