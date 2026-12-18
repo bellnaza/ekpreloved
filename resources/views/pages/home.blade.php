@@ -1,5 +1,5 @@
 @php
-    // Placeholder tile art until real category photos are uploaded in the admin panel.
+    // Category tiles: admin-uploaded photo → designed tile (public/images/categories/{slug}.webp) → demo art.
     $tileArt = ['women' => 'dress-1', 'men' => 'tshirt-2', 'kids' => 'romper-1', 'household' => 'lamp-1'];
     $priceBands = [10, 20, 50, 100];
 @endphp
@@ -81,7 +81,7 @@
         <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-5">
             @foreach ($categories as $cat)
                 <a href="{{ route('shop.category', $cat) }}" class="group relative block overflow-hidden rounded-card bg-chalk-light">
-                    <img src="{{ $cat->image_path ? asset($cat->image_path) : asset('demo/'.($tileArt[$cat->slug] ?? 'vase-1').'.svg') }}"
+                    <img src="{{ $cat->image_path ? \Illuminate\Support\Facades\Storage::disk('public')->url($cat->image_path) : (file_exists(public_path('images/categories/'.$cat->slug.'.webp')) ? asset('images/categories/'.$cat->slug.'.webp') : asset('demo/'.($tileArt[$cat->slug] ?? 'vase-1').'.svg')) }}"
                          alt="" width="600" height="750" loading="lazy" class="aspect-[4/5] w-full object-cover transition duration-500 group-hover:scale-[1.03] md:aspect-square">
                     <div class="absolute inset-x-2 bottom-2 flex items-center justify-between rounded-xl bg-white/95 px-3 py-2.5 shadow-soft md:inset-x-3 md:bottom-3">
                         <span class="font-display text-lg text-ink md:text-xl">{{ $cat->name }}</span>
