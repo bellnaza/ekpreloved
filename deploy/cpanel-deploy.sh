@@ -41,8 +41,15 @@ echo "→ Caches and admin assets"
 echo "→ Publishing public files to $DEPLOYPATH"
 mkdir -p "$DEPLOYPATH"
 /bin/cp -R public/. "$DEPLOYPATH/"
-rm -f "$DEPLOYPATH/hot" "$DEPLOYPATH/storage"
+rm -f "$DEPLOYPATH/hot"
 sed "s|__APP__|$APP|g" deploy/public-index.php > "$DEPLOYPATH/index.php"
-ln -s "$APP/storage/app/public" "$DEPLOYPATH/storage"   # uploaded item photos
+# Uploaded photos: a real folder when PUBLIC_STORAGE_PATH points there (no symlink needed),
+# otherwise a symlink to the app's storage.
+if [ -d "$DEPLOYPATH/storage" ] && [ ! -L "$DEPLOYPATH/storage" ]; then
+    echo "  photos folder: $DEPLOYPATH/storage (real folder)"
+else
+    rm -f "$DEPLOYPATH/storage"
+    ln -s "$APP/storage/app/public" "$DEPLOYPATH/storage"
+fi
 
 echo "✓ EK Preloved deployed from $APP"
