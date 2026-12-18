@@ -52,4 +52,14 @@ class InfoPagesTest extends TestCase
         \App\Models\Setting::put('announcement', null); // what the Settings form saves for an empty box
         $this->get('/')->assertDontSee('Raya sale')->assertDontSee('Free shipping on orders above');
     }
+
+    public function test_reset_link_works_even_when_logged_in(): void
+    {
+        $user = \App\Models\User::factory()->create();
+        $url = '/reset-password/some-token?email='.urlencode($user->email);
+
+        $this->actingAs($user)->get($url)->assertRedirect(url($url));
+        $this->assertGuest();
+        $this->get($url)->assertOk();
+    }
 }

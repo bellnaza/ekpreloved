@@ -18,6 +18,19 @@ return Application::configure(basePath: dirname(__DIR__))
         // SecurePay posts back from its own domain, so it cannot send our CSRF token.
         // These endpoints are protected by the HMAC checksum instead.
         $middleware->validateCsrfTokens(except: ['payment/securepay/callback', 'payment/securepay/return']);
+        // Logged-in users who open a guest page: a password-reset link logs them out and opens the
+        // reset form (they clicked it from their email); login/register just go to their account.
+        $middleware->redirectUsersTo(function (\Illuminate\Http\Request $request): string {
+            if ($request->routeIs('password.reset')) {
+                \Illuminate\Support\Facades\Auth::guard('web')->logout();
+                $request->session()->invalidate();
+                $request->session()->regenerateToken();
+
+                return $request->fullUrl();
+            }
+
+            return route('account');
+        });
         // cPanel / Cloudflare sit in front of the app
         $middleware->trustProxies(at: '*');
         $middleware->append(SecurityHeaders::class);
