@@ -44,7 +44,7 @@
     "src": "_outfit-600-normal-BEfTtDA7.woff"
   },
   "resources/css/app.css": {
-    "file": "assets/app-BCGWGRVn.css",
+    "file": "assets/app-BPp0L8I6.css",
     "name": "app",
     "names": [
       "app.css"
@@ -53,7 +53,7 @@
     "isEntry": true
   },
   "resources/js/app.js": {
-    "file": "assets/app-DN6Utnvn.js",
+    "file": "assets/app-DDqmm1gq.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true

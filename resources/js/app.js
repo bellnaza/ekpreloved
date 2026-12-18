@@ -2,7 +2,8 @@
 // so they drift behind the content. Off for people who prefer reduced motion.
 const layers = [...document.querySelectorAll('[data-parallax]')];
 
-if (layers.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+// Phones skip it: momentum scrolling and the moving address bar make it jump.
+if (layers.length && window.matchMedia('(min-width: 768px) and (prefers-reduced-motion: no-preference)').matches) {
     let ticking = false;
     const update = () => {
         const y = window.scrollY;
