@@ -27,9 +27,10 @@ class Setting extends Model
         'bank_details' => '',
         'contact_email' => 'hello@ekpreloved.com',
         'contact_whatsapp' => '',
-        'instagram_url' => '',
-        'facebook_url' => '',
-        'tiktok_url' => '',
+        'instagram_url' => 'https://www.instagram.com/ekpreloved',
+        'facebook_url' => 'https://www.facebook.com/ekpreloved',
+        'tiktok_url' => 'https://www.tiktok.com/@ekpreloved',
+        'threads_url' => 'https://www.threads.com/@ekpreloved',
         'announcement' => 'Free shipping on orders above RM150 · West Malaysia',
         'pickup_state' => 'Selangor',
     ];
@@ -44,6 +45,17 @@ class Setting extends Model
         $all = Cache::rememberForever('settings', fn () => static::query()->pluck('value', 'key')->all());
 
         return $all[$key] ?? $default ?? (self::DEFAULTS[$key] ?? null);
+    }
+
+    /** Official social accounts for the footer and emails; an empty field falls back to the @ekpreloved default. */
+    public static function socialLinks(): array
+    {
+        $links = [];
+        foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'tiktok' => 'TikTok', 'threads' => 'Threads'] as $key => $label) {
+            $links[$key] = ['label' => $label, 'url' => static::get($key.'_url') ?: self::DEFAULTS[$key.'_url']];
+        }
+
+        return $links;
     }
 
     public static function put(string $key, mixed $value): void

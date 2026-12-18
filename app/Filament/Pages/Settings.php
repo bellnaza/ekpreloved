@@ -64,7 +64,8 @@ class Settings extends Page
                     TextInput::make('contact_whatsapp')->label('WhatsApp number')->tel()->placeholder('012-345 6789'),
                     TextInput::make('instagram_url')->label('Instagram link')->url()->placeholder('https://instagram.com/ekpreloved'),
                     TextInput::make('facebook_url')->label('Facebook link')->url(),
-                    TextInput::make('tiktok_url')->label('TikTok link')->url(),
+                    TextInput::make('tiktok_url')->label('TikTok link')->url()->placeholder('https://www.tiktok.com/@ekpreloved'),
+                    TextInput::make('threads_url')->label('Threads link')->url()->placeholder('https://www.threads.com/@ekpreloved'),
                 ]),
             ]),
         ]);

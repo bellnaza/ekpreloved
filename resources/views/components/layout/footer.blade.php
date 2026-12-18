@@ -4,8 +4,8 @@
             <img src="{{ asset('images/logo-light.png') }}" alt="EK Preloved" class="h-10 w-auto">
             <p class="mt-3 max-w-xs text-sm leading-relaxed text-white/80">Loved once, loved again. Quality-checked preloved fashion and home finds, delivered across Malaysia.</p>
             <div class="mt-5 flex gap-2">
-                @foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'music' => 'TikTok'] as $icon => $label)
-                    <a href="#" class="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="{{ $label }}"><x-ui.icon :name="$icon" size="18" /></a>
+                @foreach (\App\Models\Setting::socialLinks() as $icon => $link)
+                    <a href="{{ $link['url'] }}" target="_blank" rel="noopener" class="grid size-10 place-items-center rounded-full bg-white/10 hover:bg-white/20" aria-label="EK Preloved on {{ $link['label'] }}"><x-ui.icon :name="$icon" size="18" /></a>
                 @endforeach
             </div>
         </div>
