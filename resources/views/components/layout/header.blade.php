@@ -1,11 +1,13 @@
 
 <header class="sticky top-0 z-40 bg-paper/95 backdrop-blur supports-[backdrop-filter]:bg-paper/80">
-    {{-- Announcement bar --}}
-    <div class="bg-brand text-white">
-        <p class="container-page flex h-8 items-center justify-center gap-2 text-center text-[12px] tracking-wide">
-            <x-ui.icon name="truck" size="15" /> Free shipping on orders above RM150 · West Malaysia
-        </p>
-    </div>
+    {{-- Announcement bar: Admin → Settings → Shop. Empty = hidden. --}}
+    @if (filled($announcement = \App\Models\Setting::get('announcement')))
+        <div class="bg-brand text-white">
+            <p class="container-page flex min-h-8 items-center justify-center gap-2 py-1 text-center text-[12px] tracking-wide">
+                <x-ui.icon name="truck" size="15" class="shrink-0" /> {{ $announcement }}
+            </p>
+        </div>
+    @endif
 
     <div class="border-b border-chalk">
         <div class="container-page flex h-16 items-center gap-3 md:h-20 md:gap-6">

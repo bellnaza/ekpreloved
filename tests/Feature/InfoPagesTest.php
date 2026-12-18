@@ -43,4 +43,13 @@ class InfoPagesTest extends TestCase
 
         $this->assertSame(1, ContactMessage::count());
     }
+
+    public function test_announcement_bar_shows_the_admin_setting(): void
+    {
+        \App\Models\Setting::put('announcement', 'Raya sale: 20% off kurung');
+        $this->get('/')->assertSee('Raya sale: 20% off kurung');
+
+        \App\Models\Setting::put('announcement', '');
+        $this->get('/')->assertDontSee('Raya sale');
+    }
 }
