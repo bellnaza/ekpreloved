@@ -4,7 +4,8 @@
 @endphp
 <x-layouts.app title="Sell to EK Preloved" description="Have preloved clothes or household items? Send them to EK Preloved. We check every piece and buy the ones that are ready for a second life.">
     <section class="container-page pt-8 md:pt-14">
-        <div class="overflow-hidden rounded-card bg-sage-light p-6 sm:p-10">
+        <div class="grid items-center gap-8 overflow-hidden rounded-card bg-sage-light p-6 sm:p-10 md:grid-cols-[1.1fr_1fr]">
+            <div>
             <p class="text-sm font-medium uppercase tracking-[.2em] text-olive-dark">Sell to EK</p>
             <h1 class="mt-3 max-w-2xl text-4xl leading-tight md:text-5xl">Turn your preloved pieces into cash.</h1>
             <p class="mt-4 max-w-xl text-ink-muted">Send us clothes or household items you no longer use. Eleana checks every piece by hand and buys the ones in good condition, so you don't need to take photos, write listings or post parcels to buyers.</p>
@@ -14,6 +15,8 @@
                 @endif
                 <x-ui.button :href="route('contact')" :variant="$whatsapp ? 'light' : 'solid'" :icon="$whatsapp ? null : 'arrow-right'">Send us a message</x-ui.button>
             </div>
+            </div>
+            <img src="{{ asset('images/sell-to-ek.webp') }}" alt="A clothing rail with preloved clothes, bags and shoes and an EK Preloved shopping bag" width="1000" height="538" class="mx-auto w-full max-w-md md:max-w-none">
         </div>
     </section>
 
