@@ -180,10 +180,7 @@
                 </ol>
                 <x-ui.button :href="route('sell')" variant="light" icon="arrow-right" class="mt-7">{{ $market ? 'Start selling' : 'Sell to us' }}</x-ui.button>
             </div>
-            <div class="pointer-events-none mt-8 hidden grid-cols-2 gap-3 md:mt-0 md:grid" aria-hidden="true">
-                <img src="{{ asset('demo/bag-2.svg') }}" alt="" class="aspect-[4/5] rounded-2xl object-cover shadow-soft" loading="lazy">
-                <img src="{{ asset('demo/kurung-1.svg') }}" alt="" class="aspect-[4/5] translate-y-6 rounded-2xl object-cover shadow-soft" loading="lazy">
-            </div>
+            <img src="{{ asset('images/sell-to-ek.webp') }}" alt="" aria-hidden="true" width="1000" height="538" loading="lazy" class="pointer-events-none mx-auto mt-8 w-full max-w-sm md:mt-0 md:max-w-none">
         </div>
     </section>
 </x-layouts.app>
